@@ -2065,13 +2065,25 @@ button {
   100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
 }
 
+/* --- Mobile Sizing Elements --- */
+.mobile-filter-wrap {
+  display: none;
+}
+.mobile-search-bar-wrap {
+  display: none;
+}
+
 /* --- Media Queries / Responsiveness --- */
 @media (max-width: 1024px) {
+  .mobile-filter-wrap {
+    display: block;
+    margin-bottom: 2rem;
+  }
   .catalog-layout {
     grid-template-columns: 1fr;
   }
   .catalog-sidebar {
-    display: none; /* Hide sidebar filter list. We'll show an interactive mobile toggle in app.js */
+    display: none;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -2083,6 +2095,13 @@ button {
 }
 
 @media (max-width: 768px) {
+  .main-header .search-trigger {
+    display: none; /* Hide header search input on mobile viewports to prevent overcrowding */
+  }
+  .mobile-search-bar-wrap {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -2128,5 +2147,39 @@ button {
   }
   .checkout-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 2.5rem);
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .detail-cta-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .detail-cta-row .btn, .detail-cta-row .btn-outline {
+    width: 100%;
+  }
+  .checkout-steps-nav {
+    margin-bottom: 1.5rem;
+  }
+  .modal-content-card {
+    padding: 1.5rem 1rem !important;
+    max-height: 95vh;
+  }
+  .modal-overlay {
+    padding: 1rem;
   }
 }

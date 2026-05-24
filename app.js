@@ -820,7 +820,7 @@ class SPAEngine {
 
   renderPartTypeFilters() {
     const group = document.getElementById("partTypeFilterGroup");
-    if (!group) return;
+    const mobileGroup = document.getElementById("mobilePartTypesList");
 
     const types = [
       { id: "all", labelKey: "all-parts" },
@@ -832,21 +832,34 @@ class SPAEngine {
 
     const t = I18N[this.currentLang];
 
-    group.innerHTML = types.map(type => {
-      const active = this.filters.partType === type.id ? "active" : "";
-      
-      // Calculate active count
-      const count = type.id === "all" 
-        ? PRODUCTS_DB.length 
-        : PRODUCTS_DB.filter(p => p.category === type.id).length;
+    const renderHtml = (isActiveMobile) => {
+      return types.map(type => {
+        const active = this.filters.partType === type.id ? "active" : "";
+        
+        // Calculate active count
+        const count = type.id === "all" 
+          ? PRODUCTS_DB.length 
+          : PRODUCTS_DB.filter(p => p.category === type.id).length;
 
-      return `
-        <button class="filter-btn-pill ${active}" onclick="app.setPartTypeFilter('${type.id}')">
-          <span>${t[type.labelKey]}</span>
-          <span class="filter-badge-count">${count}</span>
-        </button>
-      `;
-    }).join("");
+        if (isActiveMobile) {
+          return `
+            <button class="vehicle-pill ${active}" onclick="app.setPartTypeFilter('${type.id}')">
+              ${t[type.labelKey]} (${count})
+            </button>
+          `;
+        }
+
+        return `
+          <button class="filter-btn-pill ${active}" onclick="app.setPartTypeFilter('${type.id}')">
+            <span>${t[type.labelKey]}</span>
+            <span class="filter-badge-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    };
+
+    if (group) group.innerHTML = renderHtml(false);
+    if (mobileGroup) mobileGroup.innerHTML = renderHtml(true);
   }
 
   setPartTypeFilter(type) {

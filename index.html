@@ -241,6 +241,13 @@
           </div>
         </div>
 
+        <!-- Mobile-Only Category Filtering Pills (shown only on mobile/tablet viewports) -->
+        <div class="mobile-filter-wrap">
+          <div class="vehicle-pills-list" id="mobilePartTypesList">
+            <!-- Dynamic Category Pills will be injected here by app.js -->
+          </div>
+        </div>
+
         <div class="catalog-layout">
           <!-- Left Sidebar Filters (Desktop view) -->
           <aside class="catalog-sidebar">
@@ -263,6 +270,14 @@
 
           <!-- Right Content Grid -->
           <div class="catalog-content">
+            <!-- Mobile Catalog Search Box (visible on mobile viewports only) -->
+            <div class="mobile-search-bar-wrap">
+              <div class="search-box-header" style="width: 100%; display: flex; margin-bottom: 1rem;">
+                <input type="text" id="mobileSearchInput" placeholder="ابحث عن قطعة غيار لكزس..." oninput="app.handleSearchInput(event)">
+                <i data-lucide="search"></i>
+              </div>
+            </div>
+
             <!-- Search Results & Toolbar -->
             <div class="catalog-toolbar">
               <div class="results-count">
