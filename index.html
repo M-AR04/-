@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Optimization Meta Tags -->
+  <title>قلعة العرب التجارية | قطع غيار لكزس وأنظمة تبريد فاخرة بالرياض</title>
+  <meta name="description" content="شركة قلعة العرب التجارية بالرياض - خيارك الأول لقطع غيار لكزس الفاخرة وأنظمة التبريد عالية الجودة (المبردات والمكثفات) بضمانات قوية تصل لسنتين وتوصيل سريع لكافة مناطق المملكة.">
+  <meta name="keywords" content="قطع غيار لكزس, رديترات لكزس, مكثفات لكزس, قلعة العرب التجارية, كراج القطع, قطع غيار الرياض, قطع غيار لكزس مستعملة, رديتر لكزس الرياض">
+  <meta name="author" content="Arab Fortress Trading Company">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Social Media Optimization -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="شركة قلعة العرب التجارية | قطع غيار لكزس الفاخرة">
+  <meta property="og:description" content="قطع غيار لكزس وأنظمة تبريد معتمدة بضمان ذهبي ممتد وتوصيل سريع في السعودية والخليج.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=800">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       TOP BAR (Operating Hours & Quick Contacts)
+       ========================================== -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <div class="top-bar-item" id="top-hours">
+          <i data-lucide="clock"></i>
+          <span>السبت - الخميس: 8:00 صباحاً - 9:00 مساءً</span>
+        </div>
+        <a href="tel:+966503435296" class="top-bar-item hover-gold" id="top-phone">
+          <i data-lucide="phone"></i>
+          <span dir="ltr">+966 50 343 5296</span>
+        </a>
+        <div class="top-bar-item" id="top-loc">
+          <i data-lucide="map-pin"></i>
+          <span>الرياض، المملكة العربية السعودية</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <!-- Language Switcher Button -->
+        <button class="lang-switch" id="langToggleBtn" onclick="app.toggleLanguage()">
+          <i data-lucide="globe"></i>
+          <span>English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN GLASSMORPHIC HEADER
+       ========================================== -->
+  <header class="main-header glass-panel" id="mainHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="#home" class="logo" onclick="app.navigateTo('home')">
+        <div class="logo-icon">
+          <i data-lucide="shield"></i>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title" id="nav-brand-title">قلعة العرب</span>
+          <span class="logo-subtitle" id="nav-brand-subtitle">لقطع الغيار</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#home" class="nav-link active" id="link-home" onclick="app.navigateTo('home')">الرئيسية</a></li>
+          <li><a href="#shop" class="nav-link" id="link-shop" onclick="app.navigateTo('shop')">المتجر</a></li>
+          <li><a href="#services" class="nav-link" id="link-services" onclick="app.navigateTo('services')">الخدمات والتركيب</a></li>
+          <li><a href="#about" class="nav-link" id="link-about" onclick="app.navigateTo('about')">من نحن</a></li>
+          <li><a href="#contact" class="nav-link" id="link-contact" onclick="app.navigateTo('contact')">اتصل بنا</a></li>
+        </ul>
+      </nav>
+
+      <!-- Utility Search & Shopping Actions -->
+      <div class="header-actions">
+        <!-- Header Live Search Box -->
+        <div class="search-trigger">
+          <div class="search-box-header">
+            <input type="text" id="headerSearchInput" placeholder="ابحث عن قطعة غيار لكزس..." oninput="app.handleSearchInput(event)" onfocus="app.showSearchSuggestions()" onblur="app.hideSearchSuggestions()">
+            <i data-lucide="search"></i>
+          </div>
+          <!-- Auto Suggestions Dropdown -->
+          <div class="search-suggestions-dropdown" id="searchSuggestions">
+            <!-- Dynamically populated suggestions -->
+          </div>
+        </div>
+
+        <!-- Glowing Shopping Cart Button -->
+        <button class="btn-icon cart-btn" onclick="app.toggleCartDrawer(true)" aria-label="Open Shopping Cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Icon -->
+        <button class="btn-icon mobile-toggle" id="mobileMenuToggle" onclick="app.toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       APP VIEW CONTAINER (SPA Page Switcher)
+       ========================================== -->
+  <main class="view-container">
+
+    <!-- 1. HOMEPAGE VIEW -->
+    <section id="view-home" class="view-section active">
+      <!-- Hero Showcase Section -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1 class="hero-title" id="hero-title">مصدرك الأول والموثوق<br>لـ <span>قطع غيار لكزس الفاخرة</span></h1>
+            <p class="hero-desc" id="hero-desc">نوفر تشكيلة متكاملة من قطع الهيكل الخارجي الفاخرة، وأنظمة التبريد عالية الجودة والمصممة خصيصاً لسيارات لكزس في الرياض وكافة دول الخليج بضمان ذهبي ممتد.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="app.navigateTo('shop')" id="hero-cta-shop">تصفح المتجر الآن <i data-lucide="arrow-left"></i></button>
+              <button class="btn btn-secondary" onclick="app.navigateTo('contact')" id="hero-cta-inquire">طلب تسعيرة <i data-lucide="message-square"></i></button>
+            </div>
+          </div>
+          <div class="hero-image-wrapper">
+            <div class="hero-glow"></div>
+            <!-- Interactive SVG Lexus Silhouette illustration -->
+            <svg class="hero-car-svg" viewBox="0 0 600 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 210 L120 180 Q160 110 250 110 L420 110 Q500 110 520 170 L570 210 L580 230 L530 230 Q510 190 470 190 Q430 190 410 230 L190 230 Q170 190 130 190 Q90 190 70 230 L20 230 Z" fill="#1e293b" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="130" cy="230" r="35" fill="#0f172a" stroke="#e2e8f0" stroke-width="6"/>
+              <circle cx="130" cy="230" r="15" fill="#fbbf24"/>
+              <circle cx="470" cy="230" r="35" fill="#0f172a" stroke="#e2e8f0" stroke-width="6"/>
+              <circle cx="470" cy="230" r="15" fill="#fbbf24"/>
+              <path d="M260 125 L340 125 L340 170 L240 170 Z" fill="rgba(255,255,255,0.08)" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M360 125 L415 125 L435 170 L360 170 Z" fill="rgba(255,255,255,0.08)" stroke="#94a3b8" stroke-width="2"/>
+              <line x1="20" y1="210" x2="100" y2="210" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 5"/>
+              <line x1="530" y1="210" x2="570" y2="210" stroke="#fbbf24" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Badges & Value Propositions -->
+      <section class="trust-bar">
+        <div class="container trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="shield-check"></i></div>
+            <div class="trust-info">
+              <h3 id="trust1-title">أعلى درجات الجودة والضمان</h3>
+              <p id="trust1-desc">ضمان ذهبي ممتد لمدة سنتين كاملتين على المبردات (الرديترات) وسنة كاملة على مكثفات التكييف.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="wrench"></i></div>
+            <div class="trust-info">
+              <h3 id="trust2-title">تخصص واحترافية لكزس</h3>
+              <p id="trust2-desc">خبراء متخصصون في توفير كافة قطع غيار سيارات لكزس الفاخرة لجميع الموديلات والفئات بدقة متناهية.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon"><i data-lucide="truck"></i></div>
+            <div class="trust-info">
+              <h3 id="trust3-title">شحن وتوصيل فائق السرعة</h3>
+              <p id="trust3-desc">توصيل محلي فوري ومضمون داخل الرياض وشحن سريع لجميع مدن المملكة ودول مجلس التعاون الخليجي.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Product Categories Showcase -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle" id="feat-cat-sub">الأقسام الفاخرة</span>
+            <h2 class="section-title" id="feat-cat-title">تصفح حسب تصنيف قطع الغيار</h2>
+          </div>
+          <div class="categories-grid">
+            <!-- Category 1: Radiators -->
+            <div class="glass-card category-card">
+              <div class="category-icon-wrap"><i data-lucide="snowflake"></i></div>
+              <h3 class="category-title" id="cat1-title">المبردات والرديترات</h3>
+              <p class="category-desc" id="cat1-desc">مبردات تبريد محرك فائقة التحمل تدوم طويلاً بضمان حصري لمدة سنتين ضد عيوب الصناعة.</p>
+              <a href="#shop" class="category-link" onclick="app.setFilterAndGo('Radiators')"><span id="cat-explore1">استكشف المبردات</span> <i data-lucide="chevron-left"></i></a>
+            </div>
+            <!-- Category 2: Condensers -->
+            <div class="glass-card category-card">
+              <div class="category-icon-wrap"><i data-lucide="wind"></i></div>
+              <h3 class="category-title" id="cat2-title">مكثفات تكييف الهواء</h3>
+              <p class="category-desc" id="cat2-desc">مكثفات تبريد عالية الكفاءة متوافقة بالكامل مع نظام تكييف سيارات لكزس بضمان ذهبي لمدة سنة.</p>
+              <a href="#shop" class="category-link" onclick="app.setFilterAndGo('Condensers')"><span id="cat-explore2">استكشف المكثفات</span> <i data-lucide="chevron-left"></i></a>
+            </div>
+            <!-- Category 3: Body Parts -->
+            <div class="glass-card category-card">
+              <div class="category-icon-wrap"><i data-lucide="layers"></i></div>
+              <h3 class="category-title" id="cat3-title">قطع الهيكل الخارجي</h3>
+              <p class="category-desc" id="cat3-desc">مجموعات مصدات، شبوك، مرايا، أغطية محركات ومصابيح لجميع موديلات وفئات لكزس الرياضية والفاخرة.</p>
+              <a href="#shop" class="category-link" onclick="app.setFilterAndGo('Body Parts')"><span id="cat-explore3">استكشف قطع الهيكل</span> <i data-lucide="chevron-left"></i></a>
+            </div>
+            <!-- Category 4: Used Parts -->
+            <div class="glass-card category-card">
+              <div class="category-icon-wrap"><i data-lucide="refresh-cw"></i></div>
+              <h3 class="category-title" id="cat4-title">قطع الغيار المستعملة</h3>
+              <p class="category-desc" id="cat4-desc">قطع غيار أصلية مستعملة مجددة ومفحوصة بدقة عالية من كراجات متخصصة بأسعار منافسة وجودة عالية.</p>
+              <a href="#shop" class="category-link" onclick="app.setFilterAndGo('Used Parts')"><span id="cat-explore4">استكشف المستعمل</span> <i data-lucide="chevron-left"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials Section -->
+      <section class="section" style="background: rgba(9, 13, 31, 0.3); border-top: 1px solid var(--border-glass);">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle" id="reviews-sub">آراء عملائنا</span>
+            <h2 class="section-title" id="reviews-title">ماذا يقولون عن قلعة العرب؟</h2>
+          </div>
+          <div class="trust-grid" id="testimonials-container">
+            <!-- JavaScript will populate customer feedback dynamic cards -->
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- 2. CATALOG / SHOP VIEW -->
+    <section id="view-shop" class="view-section">
+      <div class="container section">
+        <div class="section-header">
+          <span class="section-subtitle" id="shop-sub">معرض المنتجات</span>
+          <h2 class="section-title" id="shop-title">كتالوج قطع الغيار المميزة</h2>
+        </div>
+
+        <!-- Horizontal Vehicle Filtering Pills -->
+        <div class="vehicle-filter-wrap">
+          <div class="vehicle-pills-list" id="vehiclePillsList">
+            <!-- Dynamic Vehicle model Pills will be injected here -->
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Left Sidebar Filters (Desktop view) -->
+          <aside class="catalog-sidebar">
+            <div class="glass-card filter-section">
+              <h3 class="filter-title">
+                <span id="filter-type-title">تصنيف القطع</span>
+                <i data-lucide="filter"></i>
+              </h3>
+              <div class="filter-group" id="partTypeFilterGroup">
+                <!-- Part Type buttons will be injected here -->
+              </div>
+            </div>
+
+            <!-- Quality Promise Snippet -->
+            <div class="glass-card" style="border-color: var(--border-gold);">
+              <h4 style="color: var(--color-gold-light); margin-bottom: 0.5rem; font-size: 0.95rem;" id="shop-warranty-title">الضمان الذهبي المعتمد</h4>
+              <p style="font-size: 0.8rem; line-height: 1.5;" id="shop-warranty-desc">جميع المبردات (الرديترات) والملحقات مكفولة بالكامل لمدة سنتين، ومكثفات التكييف مكفولة لمدة سنة كاملة ضد عيوب الصناعة مع خدمة الاستبدال الفوري.</p>
+            </div>
+          </aside>
+
+          <!-- Right Content Grid -->
+          <div class="catalog-content">
+            <!-- Search Results & Toolbar -->
+            <div class="catalog-toolbar">
+              <div class="results-count">
+                <span id="resultsCountText">0</span> <span id="resultsCountLabel">منتجات مطابقة</span>
+              </div>
+              <div class="sort-select-wrap">
+                <label for="catalogSortSelect" id="sort-label">ترتيب حسب:</label>
+                <select id="catalogSortSelect" onchange="app.handleSortChange(event)">
+                  <option value="default" id="opt-popular">الأكثر شعبية</option>
+                  <option value="price-asc" id="opt-price-asc">السعر: من الأقل للأعلى</option>
+                  <option value="price-desc" id="opt-price-desc">السعر: من الأعلى للأقل</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div class="product-grid" id="productGrid">
+              <!-- Cards Injected dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES PAGE VIEW -->
+    <section id="view-services" class="view-section">
+      <div class="container section">
+        <div class="section-header">
+          <span class="section-subtitle" id="services-page-sub">خدماتنا الاحترافية</span>
+          <h2 class="section-title" id="services-page-title">التركيب الاحترافي والصيانة الشاملة</h2>
+        </div>
+
+        <div class="services-intro glass-card">
+          <p style="font-size: 1.1rem; text-align: center; max-width: 800px; margin: 0 auto;" id="services-intro-text">
+            نحن في شركة قلعة العرب التجارية لا نكتفي ببيع قطع الغيار الفاخرة فحسب، بل نؤمن بأن اكتمال التجربة يكمن في دقة التركيب واحترافية الصيانة. لذلك نوفر لعملائنا في الرياض حلولاً متكاملة للتركيب الفني المعتمد.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service Card 1: Installation -->
+          <div class="glass-card">
+            <span class="service-badge-warranty" id="serv-badge-1">تركيب فوري</span>
+            <h3 style="margin-bottom: 1rem;" id="serv1-title">خدمة تركيب المبردات والرديترات</h3>
+            <p id="serv1-desc">نقوم بتركيب الرديترات والمكثفات لسيارات لكزس في الرياض بوجود طاقم من المهندسين ذوي الكفاءة العالية لضمان جودة الأداء وضبط التبريد بأحدث الأجهزة.</p>
+            <ul class="service-specs-list">
+              <li><i data-lucide="check-circle-2"></i> <span id="serv1-spec1">اختبار الضغط وتهريب السوائل</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span id="serv1-spec2">استبدال السائل بسائل تبريد تويوتا الأصلي</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span id="serv1-spec3">ضمان سنتين كاملتين يشمل أجور التركيب</span></li>
+            </ul>
+            <button class="btn btn-outline" style="width: 100%;" onclick="app.navigateTo('contact')" id="serv-btn-book">احجز موعد تركيب الآن</button>
+          </div>
+
+          <!-- Service Card 2: Maintenance Collaboration -->
+          <div class="glass-card" style="border-color: var(--border-gold); box-shadow: var(--glow-gold);">
+            <span class="service-badge-warranty gold-badge" id="serv-badge-2">كراج شريك متميز</span>
+            <h3 style="margin-bottom: 1rem;" id="serv2-title">الصيانة المعتمدة عبر "كراج القطع"</h3>
+            <p id="serv2-desc">يسعدنا التعاون الوثيق مع كراج الصيانة الرائد بالرياض "كراج القطع" (Karaj Al-Qitae)، لتقديم خدمات الفحص الفني الشامل والتركيبات لقطع الهيكل والكهرباء والقطع المستعملة لسيارتك اللكزس.</p>
+            <ul class="service-specs-list">
+              <li><i data-lucide="check-circle-2"></i> <span id="serv2-spec1">فحص كمبيوتر لكزس الشامل مجاناً مع التركيب</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span id="serv2-spec2">صيانة محركات وأنظمة تعليق مدمجة</span></li>
+              <li><i data-lucide="check-circle-2"></i> <span id="serv2-spec3">فريق فني متخصص بالقطع الصعبة والنادرة</span></li>
+            </ul>
+            <a href="https://wa.me/966503435296" target="_blank" class="btn btn-primary" style="width: 100%;" id="serv-btn-wa">تواصل مع فني الصيانة واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT US PAGE VIEW -->
+    <section id="view-about" class="view-section">
+      <div class="container section">
+        <div class="section-header">
+          <span class="section-subtitle" id="about-page-sub">قصتنا وقيمنا</span>
+          <h2 class="section-title" id="about-page-title">شركة قلعة العرب التجارية</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="hero-image-wrapper">
+            <div class="hero-glow"></div>
+            <!-- Beautiful Shield & Cog styling overlay indicating trust & mechanics -->
+            <svg class="hero-car-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="50" y="50" width="300" height="300" rx="30" fill="rgba(13,21,46,0.6)" stroke="var(--border-gold)" stroke-width="4"/>
+              <path d="M200 100 L280 150 L280 250 L200 300 L120 250 L120 150 Z" fill="rgba(217,119,6,0.1)" stroke="var(--color-gold)" stroke-width="5"/>
+              <circle cx="200" cy="200" r="40" fill="none" stroke="var(--text-primary)" stroke-width="6" stroke-dasharray="15 10"/>
+              <path d="M200 150 V250 M150 200 H250" stroke="var(--color-gold-light)" stroke-width="4"/>
+              <text x="200" y="360" text-anchor="middle" fill="var(--text-primary)" font-size="20" font-weight="bold">EST. 2012</text>
+            </svg>
+          </div>
+
+          <div class="detail-info">
+            <h3 style="margin-bottom: 1.5rem; font-size: 1.8rem;" id="about-story-title">عقد من الريادة والتميز بقطع الغيار بالرياض</h3>
+            <p style="font-size: 1.05rem; margin-bottom: 1.5rem; text-align: justify;" id="about-story-desc1">
+              تأسست شركة قلعة العرب التجارية في قلب العاصمة الرياض بالمملكة العربية السعودية، لتضع بصمة رائدة وجديدة كلياً في قطاع توفير قطع غيار السيارات. وعلى مر السنين، تخصصنا وبرعنا في تلبية متطلبات مالكي سيارات لكزس الفاخرة، بالإضافة إلى أنظمة التبريد عالي الأداء للمحركات وتكييف المركبات.
+            </p>
+            <p style="font-size: 1.05rem; margin-bottom: 2rem; text-align: justify;" id="about-story-desc2">
+              نلتزم بتقديم أعلى مستويات الجودة من خلال شراكاتنا الحصرية مع مصانع عالمية مصنفة تقدم قطع غيار بمواصفات مطابقة أو تفوق معايير المصنع الأصلي (OEM)، كل ذلك بدعم كامل من أنظمتنا الذهبية للضمان وخدمات الدعم الفني المتخصص.
+            </p>
+
+            <div class="form-group-row">
+              <div class="glass-card" style="padding: 1.25rem;">
+                <h4 style="color: var(--color-gold-light); margin-bottom: 0.5rem;" id="about-mission-title">رسالتنا</h4>
+                <p style="font-size: 0.85rem;" id="about-mission-desc">توفير قطع غيار مطابقة لأعلى المعايير العالمية بأسعار عادلة تمنح مالك السيارة الثقة والأمان المطلق على الطريق.</p>
+              </div>
+              <div class="glass-card" style="padding: 1.25rem;">
+                <h4 style="color: var(--color-gold-light); margin-bottom: 0.5rem;" id="about-vision-title">رؤيتنا</h4>
+                <p style="font-size: 0.85rem;" id="about-vision-desc">أن نكون المرجع الأول والأكثر وثوقاً لقطع الغيار الفاخرة وأنظمة التبريد على مستوى المملكة ودول مجلس التعاون الخليجي.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT US PAGE VIEW -->
+    <section id="view-contact" class="view-section">
+      <div class="container section">
+        <div class="section-header">
+          <span class="section-subtitle" id="contact-page-sub">تواصل معنا</span>
+          <h2 class="section-title" id="contact-page-title">مستعدون لخدمتكم وتلبية طلباتكم</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Information & Simulated Location Map -->
+          <div>
+            <div class="contact-info-list">
+              <!-- Location -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon"><i data-lucide="map-pin"></i></div>
+                <div class="contact-info-text">
+                  <h3 id="cinfo-loc-title">موقعنا بالرياض</h3>
+                  <p id="cinfo-loc-desc">صناعية الموسى، طريق الرياض، المملكة العربية السعودية</p>
+                </div>
+              </div>
+              <!-- Phone -->
+              <a href="tel:+966503435296" class="contact-info-item hover-gold">
+                <div class="contact-info-icon"><i data-lucide="phone"></i></div>
+                <div class="contact-info-text">
+                  <h3 id="cinfo-phone-title">رقم التواصل المباشر</h3>
+                  <p dir="ltr">+966 50 343 5296</p>
+                </div>
+              </a>
+              <!-- Email -->
+              <div class="contact-info-item">
+                <div class="contact-info-icon"><i data-lucide="mail"></i></div>
+                <div class="contact-info-text">
+                  <h3 id="cinfo-mail-title">البريد الإلكتروني</h3>
+                  <p>info@arabfortress.com</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Styled Riyadh Map Simulator -->
+            <div class="map-canvas-mock">
+              <div class="map-grid-pattern"></div>
+              <div class="map-road-element map-road-1"></div>
+              <div class="map-road-element map-road-2"></div>
+              <div class="map-road-element map-road-3"></div>
+              
+              <div class="map-district-label map-dist-1" id="mdist1">حي الموسى</div>
+              <div class="map-district-label map-dist-2" id="mdist2">طريق الرياض الرئيسي</div>
+              
+              <div class="map-pin-location">
+                <div class="map-pin-pulse"></div>
+                <div class="map-pin-icon"></div>
+                <div class="map-pin-info-box" id="mapPinBox">شركة قلعة العرب التجارية</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact / Inquiry Form -->
+          <div class="glass-card">
+            <h3 style="margin-bottom: 1.5rem;" id="cform-title">إرسال استفسار سريع</h3>
+            <form class="contact-form" id="contactInquiryForm" onsubmit="app.handleContactSubmit(event)">
+              <div class="form-group-row">
+                <div class="form-field">
+                  <label for="cname" id="cform-lbl-name">الاسم الكريم</label>
+                  <input type="text" id="cname" required placeholder="مثال: أحمد العتيبي">
+                </div>
+                <div class="form-field">
+                  <label for="cphone" id="cform-lbl-phone">رقم الجوال (مع رمز الدولة)</label>
+                  <input type="tel" id="cphone" required placeholder="مثال: 96650xxxxxxxx" dir="ltr">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cmodel" id="cform-lbl-model">موديل سيارة لكزس وسنة الصنع</label>
+                <input type="text" id="cmodel" placeholder="مثال: Lexus LS460 موديل 2015">
+              </div>
+              <div class="form-field">
+                <label for="cpart" id="cform-lbl-part">نوع قطعة الغيار المطلوبة</label>
+                <select id="cpart">
+                  <option value="radiator" id="cform-opt-rad">رديتر (مبرد محرك) - ضمان سنتين</option>
+                  <option value="condenser" id="cform-opt-con">مكثف تكييف (كندنسر) - ضمان سنة</option>
+                  <option value="body" id="cform-opt-body">قطع هيكل خارجي (مصد، مصابيح، إلخ)</option>
+                  <option value="used" id="cform-opt-used">قطع غيار أصلية مستعملة</option>
+                  <option value="other" id="cform-opt-other">أخرى / استفسار عام</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="cmessage" id="cform-lbl-msg">تفاصيل الطلب أو الاستفسار</label>
+                <textarea id="cmessage" required placeholder="اكتب تفاصيل القطعة المطلوبة، رقم الهيكل (VIN) إن وجد لتسريع التحقق..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;" id="cform-btn-submit">
+                إرسال استفسار عبر واتساب المبيعات <i data-lucide="message-circle"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       DYNAMIC DETAIL MODAL OVERLAY
+       ========================================== -->
+  <div id="product-detail-modal" class="modal-overlay" onclick="app.closeProductDetail(event)">
+    <div class="modal-content-card glass-panel" onclick="event.stopPropagation()">
+      <button class="btn-icon modal-close-btn" onclick="app.closeProductDetail()" aria-label="Close Product Details">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="container" style="padding: 2.5rem 1.5rem;" id="modalDetailsContainer">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CART SLIDE-OUT DRAWER OVERLAY
+       ========================================== -->
+  <div id="cart-drawer-overlay" class="cart-drawer-overlay" onclick="app.toggleCartDrawer(false)"></div>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3 id="drawer-cart-title">سلة التسوق الخاصة بك</h3>
+      <button class="btn-icon" onclick="app.toggleCartDrawer(false)" aria-label="Close Shopping Cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="cart-body" id="cartDrawerBody">
+      <!-- Injected dynamically by app.js or empty state shown -->
+    </div>
+    <div class="cart-footer" id="cartDrawerFooter">
+      <div class="cart-subtotal-row">
+        <span id="drawer-cart-subtotal">إجمالي سلة التسوق:</span>
+        <span class="cart-subtotal-val" id="cartSubtotalValue">0.00 ر.س</span>
+      </div>
+      <button class="btn btn-primary cart-checkout-btn" onclick="app.openCheckout()" id="drawer-btn-checkout">
+        الانتقال لإكمال الطلب <i data-lucide="arrow-left"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       CHECKOUT MULTI-STEP MODAL OVERLAY
+       ========================================== -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-content-card glass-panel" style="max-width: 800px;">
+      <button class="btn-icon modal-close-btn" onclick="app.closeCheckout()" aria-label="Close Checkout">
+        <i data-lucide="x"></i>
+      </button>
+      <div style="padding: 2.5rem 2rem;">
+        
+        <!-- Multi-step Checkout Nav bar indicators -->
+        <div class="checkout-steps-nav">
+          <div class="checkout-step-nav-item active" id="step-nav-1">1</div>
+          <div class="checkout-step-nav-item" id="step-nav-2">2</div>
+          <div class="checkout-step-nav-item" id="step-nav-3">3</div>
+        </div>
+
+        <h2 style="margin-bottom: 2rem; text-align: center;" id="checkout-modal-title">إتمام الشراء (طلب تجريبي)</h2>
+
+        <!-- Step 1: Shipping Details & Information -->
+        <div class="checkout-panel active" id="checkout-step-panel-1">
+          <form id="shippingDetailsForm" onsubmit="app.handleShippingSubmit(event)">
+            <div class="checkout-grid">
+              <div class="contact-form">
+                <div class="form-field">
+                  <label for="shipName" id="lbl-ship-name">الاسم الثلاثي بالكامل</label>
+                  <input type="text" id="shipName" required placeholder="مثال: أحمد عبد الله العتيبي">
+                </div>
+                <div class="form-field">
+                  <label for="shipPhone" id="lbl-ship-phone">رقم الجوال لتأكيد الشحن</label>
+                  <input type="tel" id="shipPhone" required placeholder="مثال: 050xxxxxxxx">
+                </div>
+                <div class="form-group-row">
+                  <div class="form-field">
+                    <label for="shipCity" id="lbl-ship-city">المدينة</label>
+                    <select id="shipCity" onchange="app.handleCityChange(event)">
+                      <option value="Riyadh" id="city-opt-riy">الرياض (صناعية الموسى / شحن محلي)</option>
+                      <option value="Jeddah" id="city-opt-jed">جدة (شحن سريع)</option>
+                      <option value="Dammam" id="city-opt-dam">الدمام (شحن سريع)</option>
+                      <option value="Mecca" id="city-opt-mec">مكة المكرمة (شحن سريع)</option>
+                      <option value="Medina" id="city-opt-med">المدينة المنورة (شحن سريع)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="shipDistrict" id="lbl-ship-dist">الحي / تفاصيل العنوان</label>
+                    <input type="text" id="shipDistrict" required placeholder="مثال: حي الموسى، شارع خالد بن الوليد">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cart Summary sidebar inside Checkout -->
+              <div class="checkout-summary-card">
+                <h3 class="checkout-summary-title" id="chk-sum-title">ملخص المنتجات</h3>
+                <div class="checkout-items-list" id="checkoutSummaryItems">
+                  <!-- dynamically populated -->
+                </div>
+                <div class="checkout-summary-row">
+                  <span id="chk-sum-delivery">تكلفة الشحن:</span>
+                  <span id="checkoutShippingCost">مجاني</span>
+                </div>
+                <div class="checkout-summary-row total-row">
+                  <span id="chk-sum-tot">الإجمالي الكلي:</span>
+                  <span id="checkoutTotalValue">0 ر.س</span>
+                </div>
+              </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; margin-top: 2rem;">
+              <button type="submit" class="btn btn-primary" id="btn-to-pay">الذهاب لطريقة الدفع <i data-lucide="credit-card"></i></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Details (Simulated Gateway) -->
+        <div class="checkout-panel" id="checkout-step-panel-2">
+          <div class="checkout-grid">
+            <div>
+              <h3 style="margin-bottom: 0.5rem;" id="chk-pay-title">اختر طريقة الدفع المناسبة</h3>
+              <p style="font-size: 0.85rem; margin-bottom: 1.5rem;" id="chk-pay-desc">هذه عملية محاكاة تجريبية بالكامل لعرض تجربة الشراء ولا يتم خصم أي مبالغ حقيقية.</p>
+              
+              <div class="payment-methods-grid">
+                <!-- Cash on Delivery -->
+                <div class="payment-method-card active" onclick="app.setPaymentMethod('cod')" id="payCardCod">
+                  <i data-lucide="hand-coins"></i>
+                  <span class="payment-method-title" id="pay-opt-cod">الدفع نقداً عند الاستلام</span>
+                </div>
+                <!-- Simulated Mada/Visa Card -->
+                <div class="payment-method-card" onclick="app.setPaymentMethod('card')" id="payCardCard">
+                  <i data-lucide="credit-card"></i>
+                  <span class="payment-method-title" id="pay-opt-mada">بطاقة مدى / فيزا (عرض تجريبي)</span>
+                </div>
+              </div>
+
+              <!-- Credit Card Fields Form (shown only if 'card' selected) -->
+              <div class="contact-form" id="simulatedCardForm" style="display: none; animation: fadeIn 0.3s;">
+                <div class="form-field">
+                  <label for="cardNumber" id="lbl-cnum">رقم البطاقة</label>
+                  <input type="text" id="cardNumber" placeholder="4000 1234 5678 9010">
+                </div>
+                <div class="form-group-row">
+                  <div class="form-field">
+                    <label for="cardExpiry" id="lbl-cexp">تاريخ الانتهاء</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY">
+                  </div>
+                  <div class="form-field">
+                    <label for="cardCvv" id="lbl-ccvv">الرمز السري (CVV)</label>
+                    <input type="password" id="cardCvv" placeholder="***">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Receipt Summary Sidebar -->
+            <div class="checkout-summary-card">
+              <h3 class="checkout-summary-title" id="chk-sum-title2">تفاصيل الطلب النهائي</h3>
+              <div class="checkout-summary-row">
+                <span id="chk-sub-sum">المجموع الفرعي:</span>
+                <span id="checkoutSubtotal2">0 ر.س</span>
+              </div>
+              <div class="checkout-summary-row">
+                <span id="chk-del-sum">الشحن:</span>
+                <span id="checkoutShippingCost2">مجاني</span>
+              </div>
+              <div class="checkout-summary-row total-row">
+                <span id="chk-tot-sum">المجموع النهائي:</span>
+                <span id="checkoutTotalValue2">0 ر.س</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; margin-top: 2rem;">
+            <button class="btn btn-secondary" onclick="app.setCheckoutStep(1)" id="btn-back-ship"><i data-lucide="arrow-right"></i> الرجوع للعنوان</button>
+            <button class="btn btn-primary" onclick="app.processDemoOrder()" id="btn-confirm-order">تأكيد الطلب التجريبي <i data-lucide="check"></i></button>
+          </div>
+        </div>
+
+        <!-- Step 3: Complete Invoice Receipt -->
+        <div class="checkout-panel" id="checkout-step-panel-3">
+          <div class="receipt-layout">
+            <div class="receipt-icon-wrap">
+              <i data-lucide="check-circle"></i>
+            </div>
+            <h2 id="receipt-success-title">تم تسجيل طلبك التجريبي بنجاح!</h2>
+            <p id="receipt-success-desc">شكراً لثقتكم بقلعة العرب التجارية. ستصلكم رسالة فورية للتنسيق عبر واتساب.</p>
+            
+            <div class="receipt-invoice-card" id="receiptInvoiceContent">
+              <!-- Dynamically populated invoice receipt details -->
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+              <button class="btn btn-primary" onclick="window.print()" id="btn-print"><i data-lucide="printer"></i> طباعة الفاتورة</button>
+              <button class="btn btn-secondary" onclick="app.closeCheckout()" id="btn-finish">العودة للموقع</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       RICH SOCIAL AND CORPORATE FOOTER
+       ========================================== -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <!-- About fortress -->
+      <div class="footer-column footer-about">
+        <h3 id="foot-about-title">قلعة العرب التجارية</h3>
+        <p id="foot-about-desc">الرواد والمتخصصون في توفير وتوريد قطع غيار لكزس المتميزة وأنظمة تبريد محركات السيارات عالية الكفاءة (الرديترات ومكثفات التكيف) في الرياض والمملكة العربية السعودية.</p>
+        <div class="social-links">
+          <a href="https://instagram.com" class="social-icon" target="_blank" aria-label="Instagram Profile"><i data-lucide="instagram"></i></a>
+          <a href="https://tiktok.com" class="social-icon" target="_blank" aria-label="TikTok Profile"><i data-lucide="music-2"></i></a>
+          <a href="https://snapchat.com" class="social-icon" target="_blank" aria-label="Snapchat Profile"><i data-lucide="snapchat"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="footer-column">
+        <h3 id="foot-links-title">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="#home" onclick="app.navigateTo('home')">الرئيسية</a></li>
+          <li><a href="#shop" onclick="app.navigateTo('shop')">تصفح المتجر</a></li>
+          <li><a href="#services" onclick="app.navigateTo('services')">التركيب والصيانة</a></li>
+          <li><a href="#about" onclick="app.navigateTo('about')">قصة الشركة</a></li>
+          <li><a href="#contact" onclick="app.navigateTo('contact')">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer support -->
+      <div class="footer-column">
+        <h3 id="foot-sup-title">الدعم والمبيعات</h3>
+        <ul class="footer-links" style="pointer-events: none;">
+          <li style="color: var(--text-primary); font-weight: bold;" id="foot-sup-h">الرياض - صناعية الموسى</li>
+          <li><span id="foot-sup-ph">هاتف:</span> <span dir="ltr">+966 50 343 5296</span></li>
+          <li><span>البريد:</span> info@arabfortress.com</li>
+          <li id="foot-sup-clock">مفتوح: السبت - الخميس</li>
+        </ul>
+      </div>
+
+      <!-- Golden warranty badge details -->
+      <div class="footer-column">
+        <h3 id="foot-promise-title">وعد الجودة والمصداقية</h3>
+        <div class="footer-promise-box">
+          <div class="footer-promise-title">
+            <i data-lucide="award"></i>
+            <span id="foot-prom-b">ضماننا الذهبي المكتوب</span>
+          </div>
+          <p id="foot-prom-d">نضمن لكم الرديترات والمبردات لمدة سنتين كاملتين، ومكثفات التكييف (الكندنسرات) لمدة سنة كاملة. الاستبدال فوري وحقيقي لثقتكم الغالية.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legal & copyrights -->
+    <div class="footer-bottom">
+      <div class="container">
+        <p id="foot-copyright">جميع الحقوق محفوظة © 2026 شركة قلعة العرب التجارية. تصميم وتنفيذ وتجهيز بالكامل للرفع على Vercel وGitHub.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript App Core -->
+  <script src="app.js"></script>
+</body>
+</html>
